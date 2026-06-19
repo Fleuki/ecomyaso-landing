@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Экомясо — свежее мясо в Магнитогорске</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F0E6;
+    --warm-white: #FDF8F2;
+    --brown-dark: #3B2A1A;
+    --brown-mid: #6B4226;
+    --brown-light: #A0673A;
+    --accent: #C8410B;
+    --accent-light: #E8602A;
+    --green: #4A6741;
+    --green-light: #6B8F62;
+    --sand: #D4B896;
+    --sand-light: #EDD9C0;
+    --text: #2C1A0E;
+    --text-mid: #5C3D24;
+    --text-light: #8B6347;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247, 240, 230, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--sand-light);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--brown-dark);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 400;
+    color: var(--text-mid); text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-phone {
+    font-size: 0.9rem; font-weight: 500;
+    color: var(--brown-dark);
+    text-decoration: none;
+    border: 1.5px solid var(--sand);
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    transition: all 0.2s;
+  }
+  .nav-phone:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--brown-dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse at 30% 50%, rgba(168, 90, 40, 0.25) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(200, 65, 11, 0.15) 0%, transparent 50%);
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem 6rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 2rem; height: 1px;
+    background: var(--accent-light);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { color: var(--accent-light); font-style: normal; }
+  .hero-subtitle {
+    font-size: 1.05rem; font-weight: 300;
+    color: var(--sand);
+    line-height: 1.7;
+    max-width: 28rem;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--accent);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 0.25rem;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    width: fit-content;
+  }
+  .hero-cta:hover { background: var(--accent-light); transform: translateY(-2px); }
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    padding: 6rem 4rem 4rem 2rem;
+  }
+  .hero-visual {
+    width: 100%; max-width: 420px;
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, #5C3010 0%, #3B2010 100%);
+    border-radius: 1rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-visual-inner {
+    position: absolute; inset: 1.5rem;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+  .meat-icon {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%);
+    font-size: 7rem;
+    opacity: 0.6;
+  }
+  .hero-badge {
+    background: rgba(200, 65, 11, 0.9);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    color: white;
+  }
+  .hero-badge-label { font-size: 0.7rem; opacity: 0.8; letter-spacing: 0.1em; text-transform: uppercase; }
+  .hero-badge-val { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    text-align: center;
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--cream);
+  }
+  .hero-stat-label { font-size: 0.7rem; color: var(--sand); margin-top: 2px; }
+
+  /* SECTION BASE */
+  section { padding: 5rem 6rem; }
+  .section-eyebrow {
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700; color: var(--brown-dark);
+    line-height: 1.2; letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--text-light);
+    line-height: 1.7; max-width: 40rem;
+  }
+
+  /* WHY */
+  .why { background: var(--cream); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 3rem;
+  }
+  .why-card {
+    background: var(--warm-white);
+    border: 1px solid var(--sand-light);
+    border-radius: 0.75rem;
+    padding: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(59, 42, 26, 0.1); }
+  .why-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .why-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--brown-dark); margin-bottom: 0.5rem; }
+  .why-desc { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; }
+
+  /* CATALOG */
+  .catalog { background: var(--warm-white); }
+  .catalog-tabs {
+    display: flex; gap: 0.5rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 0.5rem 1.25rem;
+    border: 1.5px solid var(--sand);
+    border-radius: 2rem;
+    font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; background: transparent;
+    color: var(--text-mid);
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--brown-dark); color: var(--cream);
+    border-color: var(--brown-dark);
+  }
+  .catalog-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .product-card {
+    background: var(--cream);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--sand-light);
+    transition: transform 0.2s;
+  }
+  .product-card:hover { transform: translateY(-3px); }
+  .product-img {
+    height: 140px;
+    background: linear-gradient(135deg, #8B4513 0%, #5C2D0E 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+  }
+  .product-info { padding: 1rem; }
+  .product-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--brown-dark); margin-bottom: 0.25rem; }
+  .product-cut { font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.75rem; }
+  .product-price { font-size: 1.1rem; font-weight: 600; color: var(--accent); }
+  .product-unit { font-size: 0.75rem; color: var(--text-light); font-weight: 400; }
+
+  /* FRESH BANNER */
+  .fresh-banner {
+    background: var(--green);
+    padding: 3rem 6rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem;
+  }
+  .fresh-text { color: white; }
+  .fresh-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .fresh-text p { font-size: 0.95rem; opacity: 0.85; line-height: 1.6; }
+  .fresh-cta {
+    background: white; color: var(--green);
+    padding: 0.85rem 2rem;
+    border-radius: 0.25rem;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; white-space: nowrap;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+  }
+  .fresh-cta:hover { opacity: 0.9; }
+
+  /* CONTACTS */
+  .contacts { background: var(--cream); }
+  .contacts-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 3rem;
+    align-items: start;
+  }
+  .contact-item { display: flex; gap: 1rem; margin-bottom: 1.75rem; align-items: flex-start; }
+  .contact-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+  .contact-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-light); margin-bottom: 0.25rem; }
+  .contact-val { font-size: 1rem; font-weight: 500; color: var(--brown-dark); }
+  .contact-val a { color: var(--brown-dark); text-decoration: none; }
+  .contact-val a:hover { color: var(--accent); }
+  .map-placeholder {
+    background: var(--sand-light);
+    border-radius: 0.75rem;
+    height: 280px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border: 1px solid var(--sand);
+    gap: 0.75rem;
+  }
+  .map-placeholder span { font-size: 3rem; }
+  .map-placeholder p { font-size: 0.9rem; color: var(--text-light); text-align: center; }
+  .map-link {
+    background: var(--brown-dark); color: var(--cream);
+    padding: 0.6rem 1.25rem; border-radius: 0.25rem;
+    font-size: 0.85rem; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .map-link:hover { background: var(--brown-mid); }
+
+  /* FOOTER */
+  footer {
+    background: var(--brown-dark);
+    padding: 2rem 6rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--cream);
+  }
+  .footer-logo span { color: var(--accent-light); }
+  footer p { font-size: 0.8rem; color: var(--sand); opacity: 0.7; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 1.5rem 2rem; }
+    .hero-right { display: none; }
+    section, .fresh-banner, footer { padding: 3rem 1.5rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+    .contacts-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .fresh-banner { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Эко<span>мясо</span></div>
+  <ul class="nav-links">
+    <li><a href="#catalog">Каталог</a></li>
+    <li><a href="#why">О нас</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <a class="nav-phone" href="tel:+79049747641">+7 (904) 974-76-41</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Магнитогорск · Октябрьская, 4</div>
+    <h1 class="hero-title">Мясо, которому<br>можно <em>доверять</em></h1>
+    <p class="hero-subtitle">Говядина, свинина, птица и полуфабрикаты — только свежее, только проверенное. Без лишних слов.</p>
+    <a class="hero-cta" href="#contacts">
+      Как нас найти
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="meat-icon">🥩</div>
+      <div class="hero-visual-inner">
+        <div class="hero-badge">
+          <div class="hero-badge-label">Свежее ежедневно</div>
+          <div class="hero-badge-val">Поставки каждое утро</div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num">4+</div>
+            <div class="hero-stat-label">вида мяса</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">10</div>
+            <div class="hero-stat-label">лет на рынке</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="section-eyebrow">Почему мы</div>
+  <h2 class="section-title">Качество — не слово,<br>а привычка</h2>
+  <p class="section-sub">Мы работаем с проверенными поставщиками и следим за каждым этапом — от фермы до прилавка.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <div class="why-title">Натуральное</div>
+      <div class="why-desc">Никаких красителей и добавок. Только чистое мясо от фермеров, которым мы доверяем годами.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌅</div>
+      <div class="why-title">Свежее каждый день</div>
+      <div class="why-desc">Поставки приходят утром. Если мясо не первой свежести — оно не попадёт на прилавок.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚖️</div>
+      <div class="why-title">Честный вес</div>
+      <div class="why-desc">Взвешиваем при вас, без обмана. Именно за это нас и рекомендуют соседям.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔪</div>
+      <div class="why-title">Любой отруб</div>
+      <div class="why-desc">Нарежем как нужно — для жарки, тушения, фарша или шашлыка. Просто скажите.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💬</div>
+      <div class="why-title">Советуем</div>
+      <div class="why-desc">Не знаете что взять? Подскажем какое мясо лучше для вашего блюда — это часть сервиса.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📍</div>
+      <div class="why-title">Рядом с вами</div>
+      <div class="why-desc">Октябрьская, 4 — удобный район, есть парковка. Заходите без записи в любое время работы.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalog">
+  <div class="section-eyebrow">Наш ассортимент</div>
+  <h2 class="section-title">Всё что нужно<br>для хорошего стола</h2>
+  <div class="catalog-tabs">
+    <button class="tab-btn active" onclick="filterCatalog('all', this)">Всё</button>
+    <button class="tab-btn" onclick="filterCatalog('beef', this)">🐄 Говядина</button>
+    <button class="tab-btn" onclick="filterCatalog('pork', this)">🐷 Свинина</button>
+    <button class="tab-btn" onclick="filterCatalog('bird', this)">🐔 Птица</button>
+    <button class="tab-btn" onclick="filterCatalog('semi', this)">🥟 Полуфабрикаты</button>
+  </div>
+  <div class="catalog-grid" id="catalog-grid"></div>
+</section>
+
+<!-- FRESH BANNER -->
+<div class="fresh-banner">
+  <div class="fresh-text">
+    <h3>Специи в подарок</h3>
+    <p>При покупке от 500 г — бесплатно подберём специи к вашему блюду прямо в магазине.</p>
+  </div>
+  <a class="fresh-cta" href="#contacts">Приходите к нам</a>
+</div>
+
+<!-- CONTACTS -->
+<section class="contacts" id="contacts">
+  <div class="section-eyebrow">Контакты</div>
+  <h2 class="section-title">Приходите или звоните</h2>
+  <div class="contacts-grid">
+    <div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Адрес</div>
+          <div class="contact-val">г. Магнитогорск,<br>ул. Октябрьская, 4</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Режим работы</div>
+          <div class="contact-val">Ежедневно: 9:00 — 19:00</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Телефон</div>
+          <div class="contact-val"><a href="tel:+79049747641">+7 (904) 974-76-41</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌿</div>
+        <div>
+          <div class="contact-label">Специализация</div>
+          <div class="contact-val">Говядина · Свинина · Птица<br>Полуфабрикаты · Специи</div>
+        </div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <span>🗺️</span>
+      <p>ул. Октябрьская, 4<br>Магнитогорск</p>
+      <a class="map-link" href="https://yandex.ru/maps/?text=Магнитогорск+Октябрьская+4" target="_blank">Открыть в Яндекс Картах</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Эко<span>мясо</span></div>
+  <p>© 2025 Экомясо · Магнитогорск</p>
+</footer>
+
+<script>
+const products = [
+  { cat: 'beef', icon: '🥩', name: 'Вырезка говяжья', cut: 'Идеально для стейка', price: '680 ₽', unit: '/ кг' },
+  { cat: 'beef', icon: '🍖', name: 'Говядина на кости', cut: 'Для наваристого бульона', price: '320 ₽', unit: '/ кг' },
+  { cat: 'beef', icon: '🥩', name: 'Фарш говяжий', cut: 'Котлеты, пельмени, соус', price: '380 ₽', unit: '/ кг' },
+  { cat: 'pork', icon: '🍗', name: 'Шея свиная', cut: 'Лучший выбор для шашлыка', price: '340 ₽', unit: '/ кг' },
+  { cat: 'pork', icon: '🥓', name: 'Грудинка свиная', cut: 'Для копчения и жарки', price: '290 ₽', unit: '/ кг' },
+  { cat: 'pork', icon: '🍖', name: 'Рёбра свиные', cut: 'Барбекю и тушение', price: '260 ₽', unit: '/ кг' },
+  { cat: 'bird', icon: '🐔', name: 'Филе куриное', cut: 'Диетическое, нежное', price: '220 ₽', unit: '/ кг' },
+  { cat: 'bird', icon: '🍗', name: 'Бёдра куриные', cut: 'Сочные, для любых блюд', price: '180 ₽', unit: '/ кг' },
+  { cat: 'semi', icon: '🥟', name: 'Пельмени домашние', cut: 'Ручная лепка, говядина+свинина', price: '420 ₽', unit: '/ кг' },
+  { cat: 'semi', icon: '🍢', name: 'Котлеты мясные', cut: 'Полуфабрикат, заморозка', price: '360 ₽', unit: '/ кг' },
+  { cat: 'semi', icon: '🌿', name: 'Набор специй к мясу', cut: 'Шашлык, барбекю, стейк', price: '120 ₽', unit: '/ упак.' },
+  { cat: 'semi', icon: '🥩', name: 'Фарш смешанный', cut: 'Говядина + свинина 50/50', price: '340 ₽', unit: '/ кг' },
+];
+
+function renderCatalog(filter) {
+  const grid = document.getElementById('catalog-grid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img">${p.icon}</div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-cut">${p.cut}</div>
+        <div class="product-price">${p.price} <span class="product-unit">${p.unit}</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCatalog(cat, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCatalog(cat);
+}
+
+renderCatalog('all');
+</script>
+</body>
+</html>
